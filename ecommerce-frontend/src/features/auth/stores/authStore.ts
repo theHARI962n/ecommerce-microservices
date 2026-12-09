@@ -16,11 +16,13 @@ export const useAuthStore = create<AuthState>((set) => ({
   isAuthenticated: !!localStorage.getItem('token'),
 
   setToken: (token) => {
+    //storing token in localStorage for persistence across sessions
     if (token) {
       localStorage.setItem('token', token);
     } else {
       localStorage.removeItem('token');
     }
+    // updating zustand store 
     set({ token, isAuthenticated: !!token });
   },
 
