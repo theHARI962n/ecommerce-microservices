@@ -1,5 +1,240 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
 @import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+
+/* ========================================
+   1. ASTRASTORE DESIGN TOKENS
+   ======================================== */
+
+:root {
+  /* Backgrounds and surfaces */
+  --background: #f7f7f5;
+  --foreground: #171717;
+
+  --card: #ffffff;
+  --card-foreground: #171717;
+
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+
+  /* Brand */
+  --primary: #171717;
+  --primary-foreground: #ffffff;
+  --primary-hover: #404040;
+
+  /* Secondary */
+  --secondary: #f0f0ee;
+  --secondary-foreground: #171717;
+
+  /* Muted */
+  --muted: #f0f0ee;
+  --muted-foreground: #737373;
+
+  /* Supporting text */
+  --text-subtle: #525252;
+
+  /* Accent */
+  --accent: #ebebe8;
+  --accent-foreground: #171717;
+
+  /* Borders and focus */
+  --border: #e5e5e5;
+  --input: #a3a3a3;
+  --ring: #737373;
+
+  /* Semantic status colours */
+  --success: #15803d;
+  --success-soft: #f0fdf4;
+
+  --warning: #b45309;
+  --warning-soft: #fffbeb;
+
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --destructive-soft: #fef2f2;
+
+  /* Border radius */
+  --radius: 0.625rem;
+
+  /* Dashboard chart colours */
+  --chart-1: #171717;
+  --chart-2: #64748b;
+  --chart-3: #0f766e;
+  --chart-4: #b45309;
+  --chart-5: #6366f1;
+
+  /* Admin sidebar */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #171717;
+
+  --sidebar-primary: #171717;
+  --sidebar-primary-foreground: #ffffff;
+
+  --sidebar-accent: #f0f0ee;
+  --sidebar-accent-foreground: #171717;
+
+  --sidebar-border: #e5e5e5;
+  --sidebar-ring: #737373;
+}
+
+
+/* ========================================
+   2. TAILWIND THEME MAPPING
+   ======================================== */
+
+@theme inline {
+  /* Typography */
+  --font-sans: "Geist Variable", Arial, sans-serif;
+  --font-heading: var(--font-sans);
+
+  /* Backgrounds */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  /* Brand */
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+
+  /* Secondary */
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  /* Muted */
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-text-subtle: var(--text-subtle);
+
+  /* Accent */
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  /* Borders and focus */
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Status colours */
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-soft: var(--destructive-soft);
+
+  /* Chart colours */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Border radius */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgb(0 0 0 / 0.04);
+  --shadow-elevated: 0 8px 24px rgb(0 0 0 / 0.08);
+
+  /* Temporary backward compatibility */
+  --color-surface: var(--card);
+  --color-primary-soft: var(--muted);
+  --color-error: var(--destructive);
+  --color-error-soft: var(--destructive-soft);
+}
+
+
+/* ========================================
+   3. GLOBAL BASE STYLES
+   ======================================== */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    color-scheme: light;
+    @apply font-sans;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+
+    min-width: 320px;
+    line-height: 1.5;
+  }
+
+  #root {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+
+
+
+
+/* @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #8b5cf6;
+  --color-secondary: #06b6d4;
+  --color-accent: #f43f5e;
+}
 
 :root {
   --primary: #8b5cf6;
@@ -57,4 +292,4 @@ button {
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--glass-border);
   border-radius: 24px;
-}
+} */
