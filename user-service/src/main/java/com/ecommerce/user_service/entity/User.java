@@ -1,5 +1,6 @@
 package com.ecommerce.user_service.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
@@ -16,6 +17,7 @@ public class User {
 
     private String name;
     private String email;
+    @JsonIgnore
     private String password;
 
     @Column(nullable = false)
