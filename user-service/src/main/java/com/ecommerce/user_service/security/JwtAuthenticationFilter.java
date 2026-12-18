@@ -39,6 +39,16 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 String email = jwtUtil.extractEmail(token);
                 String role = jwtUtil.extractRole(token);
 
+                // Validate expected identity and role
+                if (email == null || email.isBlank() ||
+                        (!"USER".equals(role) &&
+                                !"ADMIN".equals(role))) {
+
+                    throw new IllegalArgumentException(
+                            "Invalid JWT claims"
+                    );
+                }
+
                 SimpleGrantedAuthority authority =
                         new SimpleGrantedAuthority("ROLE_" + role);
 
@@ -46,7 +56,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                         new UsernamePasswordAuthenticationToken(
                                 email,
                                 null,
-                                Collections.emptyList()
+                                Collections.singletonList(authority)
+//                                Collections.emptyList()
                         );
 
                 authentication.setDetails(
@@ -57,6 +68,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
             } catch (Exception e) {
                 // Invalid token → do nothing (request will be rejected later)
+                SecurityContextHolder.clearContext();
             }
         }
 
